@@ -106,7 +106,7 @@ if err != nil || portNum < 1 || portNum > 65535 {
 }
 
 srv := &http.Server{
-	Addr:    ":" + portNum,
+	Addr:    fmt.Sprintf(":%d",  portNum),
 	Handler: router,
 	ReadHeaderTimeout: 10 * time.Second,
   ReadTimeout:       30 * time.Second,
