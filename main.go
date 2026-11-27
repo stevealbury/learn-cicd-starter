@@ -106,12 +106,15 @@ if err != nil || portNum < 1 || portNum > 65535 {
 }
 
 srv := &http.Server{
-	Addr:              fmt.Sprintf(":%d", portNum),
-	Handler:           router,
+	Addr:    ":" + portNum,
+	Handler: router,
 	ReadHeaderTimeout: 10 * time.Second,
+  ReadTimeout:       30 * time.Second,
+  WriteTimeout:      30 * time.Second,
+  IdleTimeout:       120 * time.Second,
 }
 
-	log.Printf("Serving on port: %s\n", portNum)
-	log.Fatal(srv.ListenAndServe())
+log.Printf("Serving on port: %s\n", portNum)
+log.Fatal(srv.ListenAndServe())
 
 }
