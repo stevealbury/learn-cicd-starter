@@ -95,7 +95,7 @@ func main() {
 
   portNum, err := strconv.Atoi(port)
   if err != nil || portNum < 1 || portNum > 65535 {
-	  log.Fatalf("invalid port: %q", port)
+	  log.Fatalf("invalid port: %v", err)
   }
 
   srv := &http.Server{
