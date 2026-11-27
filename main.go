@@ -92,30 +92,22 @@ func main() {
 	v1Router.Get("/healthz", handlerReadiness)
 
 	router.Mount("/v1", v1Router)
-	srv := &http.Server{
-		Addr:    ":" + port,
-		Handler: router,
-		ReadHeaderTimeout: 10 * time.Second,
-	  ReadTimeout:       30 * time.Second,
-	  WriteTimeout:      30 * time.Second,
-	  IdleTimeout:       120 * time.Second,
-	}
 
-portNum, err := strconv.Atoi(port)
-if err != nil || portNum < 1 || portNum > 65535 {
-	log.Fatalf("invalid port: %q", port)
-}
+  portNum, err := strconv.Atoi(port)
+  if err != nil || portNum < 1 || portNum > 65535 {
+	  log.Fatalf("invalid port: %q", port)
+  }
 
-srv := &http.Server{
-	Addr:    fmt.Sprintf(":%d",  portNum),
-	Handler: router,
-	ReadHeaderTimeout: 10 * time.Second,
-  ReadTimeout:       30 * time.Second,
-  WriteTimeout:      30 * time.Second,
-  IdleTimeout:       120 * time.Second,
-}
+  srv := &http.Server{
+	  Addr:    fmt.Sprintf(":%d",  portNum),
+	  Handler: router,
+	  ReadHeaderTimeout: 10 * time.Second,
+    ReadTimeout:       30 * time.Second,
+    WriteTimeout:      30 * time.Second,
+    IdleTimeout:       120 * time.Second,
+  }
 
-log.Printf("Serving on port: %s\n", portNum)
-log.Fatal(srv.ListenAndServe())
+  log.Printf("Serving on port: %s\n", portNum)
+  log.Fatal(srv.ListenAndServe())
 
 }
